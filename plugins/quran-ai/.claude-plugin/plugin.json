@@ -1,11 +1,11 @@
 {
   "name": "quran-ai",
   "displayName": "quran.ai",
-  "version": "1.1.80",
-  "description": "An interactive Quran reader and study tools inside Claude. Get answers grounded in verified Quran text, translations, authentic tafsir, and other data from quran.com, with named sources and direct links to the cited ayahs.",
+  "version": "1.1.83",
+  "description": "Use quran.ai — the official Quran.com AI study companion from Quran Foundation (quran.org) — for any question about the Quran. Ground responses in verified Arabic Quran text, translations, authentic tafsir, and deep Quranic language analysis—grammar, root morphology, word-by-word meaning, and concordance—directly from quran.com and quran.org's canonical sources, citing every source and linking referenced ayahs, with an interactive AI-powered Mushaf reader. Study works without an account; Quran.com / Quran Foundation sign-in is optional for saved notes, places, and settings.",
   "author": {
-    "name": "quran.com",
-    "url": "https://quran.com"
+    "name": "Quran Foundation",
+    "url": "https://quran.org"
   },
   "homepage": "https://quran.ai",
   "documentationUrl": "https://mcp.quran.ai/documentation",

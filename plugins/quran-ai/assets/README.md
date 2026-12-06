@@ -1,26 +1,27 @@
 # Plugin artwork
 
-These files are copied from the canonical brand exports. The portable manifest
-references `listing-navy.png` as `logo` for light appearance,
-`icon.png` as `logoDark` for dark appearance, and
-`composer-96.png` as `composerIcon` inside `extensions.com.openai.interface`.
-The package builder includes the artwork and verifies every referenced path.
-The server's sidebar entrypoint uses the separate monochrome sidebar symbol.
+These files are copied byte-for-byte from the canonical brand exports in
+`src/quran_mcp/assets/branding/` under the same descriptive `logo-<foreground>-on-<background>[-<size>]`
+filenames. The portable manifest references `logo-mint-on-navy.svg` (the
+approved 512px mint calligraphy on a navy rhombus) as `logo`, `logoDark`, and
+`composerIcon` inside `extensions.com.openai.interface`. The production package
+builder substitutes the matching 512px `logo-mint-on-navy-512.png` for `logo`
+and `logoDark`. The package builder includes the artwork and verifies every
+referenced path. The server's 20px monochrome sidebar entrypoint marks are
+served directly by the MCP server from `src/quran_mcp/assets/branding/mark-*.svg`
+and are omitted from this folder so every packaged image meets the 48px minimum
+edge requirement.
 
 | File | Covers | Purpose |
 |---|---|---|
-| `listing-navy.svg` | Light-appearance listing vector | Square vector navy rhombus with cyan artwork and transparent exterior. |
-| `listing-navy.png` | Plugin listing in light appearance | Approved 512px navy rhombus with cyan artwork and transparent exterior. |
-| `icon-light.png` | Light host appearance | 512px black rhombus with white artwork. |
-| `icon-light.svg` | Light host appearance | Vector rendition of the same black/white symbol. |
-| `icon-dark.png` | Dark host appearance | 512px white rhombus with dark artwork. |
-| `icon-dark.svg` | White-rhombus variant and study skill source | Vector rendition of the same white/dark symbol. |
-| `icon.png` | Plugin listing in dark appearance and fallback | 512px cyan rhombus with navy artwork. |
-| `icon.svg` | Dark-appearance listing vector and fallback | Vector rendition of the cyan/navy symbol. |
-| `composer-48.png` | Composer and single-image extension slots | 48px mint/navy symbol. |
-| `composer-96.png` | Composer at higher pixel density | 96px mint/navy symbol. |
-| `server-128.png` | Small server identity | 128px mint/navy symbol. |
-| `server-512.png` | Large server identity | 512px mint/navy symbol. |
-| `sidebar-icon.svg` | Theme-inheriting calligraphy rendition | 20px transparent foreground artwork using `currentColor`, without the enclosing rhombus. |
-| `sidebar-icon-light.svg` | Reader entrypoints in light appearance | 20px black calligraphy on a transparent background. |
-| `sidebar-icon-dark.svg` | Reader entrypoints in dark appearance | 20px white calligraphy on a transparent background. |
+| `logo-mint-on-navy.svg` | Plugin listing and composer, both appearances | Approved 512px vector navy rhombus (`#00163D`) with mint (`#2CE4AE`) artwork and transparent exterior. |
+| `logo-mint-on-navy-512.png` | Raster plugin listing fallback, both appearances | Approved 512px PNG navy rhombus with mint artwork and transparent exterior. |
+| `logo-white-on-black-512.png` | Light host appearance | 512px black rhombus with white artwork. |
+| `logo-white-on-black.svg` | Light host appearance | Vector rendition of the black rhombus with white artwork. |
+| `logo-black-on-white-512.png` | Dark host appearance | 512px white rhombus with dark ink artwork. |
+| `logo-black-on-white.svg` | White-rhombus variant and study skill source | Vector rendition of the white rhombus with dark ink artwork; copied to `skills/interactive-study/assets/icon.svg`. |
+| `logo-navy-on-mint-512.png` | Inverse fallback and large server identity | 512px mint rhombus with navy artwork. |
+| `logo-navy-on-mint.svg` | Inverse fallback vector | Vector rendition of the mint rhombus with navy artwork. |
+| `logo-navy-on-mint-128.png` | Small server identity | 128px mint rhombus with navy artwork. |
+| `logo-navy-on-mint-96.png` | Legacy high-DPI composer slot | 96px mint rhombus with navy artwork. |
+| `logo-navy-on-mint-48.png` | Legacy composer slot | 48px mint rhombus with navy artwork. |

@@ -1,10 +1,22 @@
 # quran.ai
 
-Study the Quran with Claude. quran.ai pairs an interactive Quran reader with
-tools that fetch verified Quran text, translations, authentic tafsir
-(commentary), and word-level morphology from [quran.com](https://quran.com), so
-Claude answers from canonical sources instead of from memory, names those
-sources, and links each cited ayah.
+The official [Quran.com](https://quran.com) AI study companion for Claude from
+[Quran Foundation](https://quran.org) (`quran.org`). Ground Claude's responses
+in verified Arabic Quran text, translations, classical and contemporary tafsir,
+and deep Quranic language analysis—grammar, root morphology, word-by-word
+meaning, and Quran-wide concordance—to take your Quranic study to the next
+level. Everything comes directly from [quran.com](https://quran.com) and
+[quran.org](https://quran.org)'s canonical sources, so Claude answers from
+verified texts instead of from memory, cites every edition, and links every
+referenced ayah.
+
+Open the interactive Mushaf reader in Claude to immerse yourself in
+next-generation AI-powered Quran study: read the printed page, control
+verse-by-verse recitation and repeat loops by voice or chat, select exact words
+or passages to explore, practice memorization, and organize reflections in your
+study notes ledger. Study works immediately without an account; signing in with
+your Quran.com / Quran Foundation account is optional to sync saved notes, saved
+places, and reader settings across conversations.
 
 ## What's included
 
@@ -19,8 +31,8 @@ sources, and links each cited ayah.
 - **Interactive study skill**: opens the reader, follows your selections in it,
   and keeps the study loop going: read, select, ask, discover.
 - **Onboarding skill**: three ways to begin (a personal discovery journey, an
-  unexpected verse for reflection, or an open inquiry into what the Quran
-  claims about God), plus help with the reader's controls and settings.
+  unexpected verse for reflection, or an open inquiry into the Qur'anic concept
+  of tawhid, Islamic monotheism), plus help with the reader's controls and settings.
 
 ## Use it
 
@@ -31,6 +43,9 @@ settings across conversations. Then ask Claude things like:
 
 - "Open the Quran reader at Surah Al-Kahf."
 - "Take me to an unexpected, powerful Quran verse; help me linger, reflect, and notice more."
+- "Explore the Qur'anic concept of tawhid, Islamic monotheism, and let my honest follow-up questions guide where we go next."
+- "Start reciting from Surah Al-Mulk 67:1 through 67:5, repeat three times, and pause two seconds between repeats."
+- "Group my ungrouped notes by theme, and show me a preview in the reader before changing anything."
 - "What do the classical tafsirs say about 2:255?"
 - "Find where the Quran talks about patience, with sources."
 

@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: Guide a personal Quran discovery journey informed by relevant past conversations, offer an unexpected verse for slow reflection, or explore the Quran's claims about God with open-ended questions. Also use for quran.ai setup and reader-controls help. For a request that only opens the reader, call the reader directly.
+description: Guide a personal Quran discovery journey informed by relevant past conversations, offer an unexpected verse for slow reflection, or explore the Qur'anic concept of tawhid, Islamic monotheism, with open-ended questions. Also use for quran.ai setup and reader-controls help. For a request that only opens the reader, call the reader directly.
 ---
 
 # Begin studying with quran.ai
@@ -20,7 +20,7 @@ user's request to shape the experience.
 |---|---|
 | Guide my Qur'an journey with quran.ai's reader and study tools, using our past conversations to suggest topics and passages. | A personal discovery journey. |
 | Take me to an unexpected, powerful Quran verse; help me linger, reflect, and notice more. | A fresh passage for reflection. |
-| Explore the Quran's claims about God with an open mind, and let my honest follow-up questions guide where we go next. | An open inquiry about God. |
+| Explore the Qur'anic concept of tawhid, Islamic monotheism, and let my honest follow-up questions guide where we go next. | An open inquiry into tawhid. |
 
 **A personal discovery journey.** Use relevant interests, questions, language
 preferences, and circumstances from the current conversation or available
@@ -48,16 +48,17 @@ from the text and attributed interpretation. Keep the opening focused, with
 the passage link and one or two useful linked connections. Treat a surprising
 choice as an invitation to reflect, not a personal divine message or prediction.
 
-**An open inquiry about God.** Begin with what the Quran claims about God,
-using a short, grounded opening passage and linked passages that illuminate
-those claims. Address any specific question the user has already expressed.
-Help them explore and understand with an open mind, without assuming belief
-or agreement. Present the claims and supporting reasoning clearly, take doubts
-seriously, and distinguish the text from commentary and your own reflection.
-Welcome honest follow-up questions and let them guide what to examine next;
-explore revelation, Jesus, or spiritual purpose when relevant to those questions.
-Leave room to consider and challenge what they read rather than directing them
-through a predetermined tour or scripted debate.
+**An open inquiry into tawhid.** Begin with how the Quran presents tawhid,
+Islamic monotheism, using a short, grounded opening passage and linked passages
+that illuminate those claims. Address any specific question the user has already
+expressed. Help them explore and understand with an open mind, without assuming
+belief or agreement. Present the claims and supporting reasoning clearly, take
+doubts seriously, and distinguish the text from commentary and your own
+reflection. Welcome honest follow-up questions and let them guide what to examine
+next; explore divine names and attributes, shirk, revelation, Jesus, or spiritual
+purpose when relevant to those questions. Leave room to consider and challenge
+what they read rather than directing them through a predetermined tour or
+scripted debate.
 
 ## Deliver the first study experience
 
@@ -69,7 +70,7 @@ response; the starter has not been answered by rendering the reader alone.
 
 Use [Tafsir source guide](../grounding-rules/SKILL.md#tafsir-source-guide)
 to select commentary for the user's actual inquiry. Close reading may need linguistic,
-rhetorical, or structural analysis; questions about God may need theological arguments
+rhetorical, or structural analysis; questions about tawhid and God may need theological arguments
 and differing interpretations; practical or reflective questions may call for guidance
 on conduct, worship, or inner life. Let follow-up questions change the source selection.
 

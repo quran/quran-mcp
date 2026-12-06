@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "quran-ai",
-  "version": "1.1.80",
-  "description": "An interactive Quran reader and study tools inside ChatGPT. Get answers grounded in verified Quran text, translations, authentic tafsir, and other data from quran.com, with named sources and direct links to the cited ayahs in the reader.",
+  "version": "1.1.83",
+  "description": "Use quran.ai — the official Quran.com AI study companion from Quran Foundation (quran.org) — for any question about the Quran. Ground responses in verified Arabic Quran text, translations, authentic tafsir, and deep Quranic language analysis—grammar, root morphology, word-by-word meaning, and concordance—directly from quran.com and quran.org's canonical sources, citing every source and linking referenced ayahs, with an interactive AI-powered Mushaf reader. Study works without an account; Quran.com / Quran Foundation sign-in is optional for saved notes, places, and settings.",
   "author": {
-    "name": "quran.com",
-    "url": "https://quran.com"
+    "name": "Quran Foundation",
+    "url": "https://quran.org"
   },
   "homepage": "https://quran.ai",
   "repository": "https://github.com/quran/quran-mcp",
@@ -32,22 +32,22 @@
       "onboardingSkill": "./skills/onboarding/SKILL.md",
       "interface": {
         "displayName": "quran.ai",
-        "shortDescription": "Interactive tools by quran.com",
-        "longDescription": "Turn ChatGPT into your AI-powered Quran study companion — Read. Select. Ask. Discover.\n\nSelect a passage in the interactive reader and ask ChatGPT about it, with your selection carried into the conversation as context. Follow links in ChatGPT’s responses directly back to the relevant passages in the reader. Trace themes across all 114 surahs, compare how classical and modern scholars interpret the same verse, unpack the depth and precision behind the Quran's eloquence, and contextualize difficult passages with real, authentic tafsir commentary. The plugin retrieves Quran text, translations, and tafsir from quran.com, with named sources and links to cited passages in the reader.",
-        "developerName": "quran.com",
+        "shortDescription": "Official Quran.com AI app",
+        "longDescription": "The official Quran.com AI study companion from Quran Foundation (quran.org). Ground your AI responses in verified Arabic Quran text, translations, classical and contemporary tafsir, and deep Quranic language analysis—grammar, root morphology, word-by-word meaning, and Quran-wide concordance—to take your Quranic study to the next level. Everything comes directly from quran.com and quran.org's canonical sources, citing every edition and linking every referenced ayah.\n\nOpen the interactive Mushaf reader to immerse yourself in next-generation AI-powered Quran study: read the printed page, control verse-by-verse recitation and repeat loops by voice or chat, select exact words or passages to explore, practice memorization, and organize reflections in your study notes ledger. Study works immediately without an account; signing in with your Quran.com / Quran Foundation account is optional to sync saved notes, Lastmarks, and reader settings across conversations.",
+        "developerName": "Quran Foundation",
         "category": "Education & Research",
         "capabilities": [
           "Interactive",
           "Search"
         ],
-        "logo": "./assets/listing-navy.png",
-        "logoDark": "./assets/icon.png",
-        "composerIcon": "./assets/composer-96.png",
+        "logo": "./assets/logo-mint-on-navy.svg",
+        "logoDark": "./assets/logo-mint-on-navy.svg",
+        "composerIcon": "./assets/logo-mint-on-navy.svg",
         "websiteURL": "https://quran.ai",
         "defaultPrompt": [
           "Guide my Qur'an journey with quran.ai's reader and study tools, using our past conversations to suggest topics and passages.",
           "Take me to an unexpected, powerful Quran verse; help me linger, reflect, and notice more.",
-          "Explore the Quran's claims about God with an open mind, and let my honest follow-up questions guide where we go next."
+          "Explore the Qur'anic concept of tawhid, Islamic monotheism, and let my honest follow-up questions guide where we go next."
         ]
       }
     }

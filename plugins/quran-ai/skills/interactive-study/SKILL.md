@@ -1,6 +1,6 @@
 ---
 name: interactive-study
-description: Guide substantive Quran study, including personal discovery informed by past conversations, reflective verses, and open inquiry into the Quran's claims. Use for grounded questions, embedded passage links, reader navigation, selections, attached passages, and finding, organizing, or synthesizing the user's notes. For a request that only opens the reader, call the reader directly.
+description: Guide substantive Quran study, including personal discovery informed by past conversations, reflective verses, and open inquiry into tawhid and the Quran's claims. Use for grounded questions, embedded passage links, reader navigation, selections, attached passages, voice or chat reader control, and finding, organizing, or synthesizing the user's notes. For a request that only opens the reader, call the reader directly.
 ---
 
 # Interactive Quran study
@@ -11,7 +11,7 @@ Use `interactive_study` when the user wants to open the Quran for interactive re
 
 The conversation and visual book form a continuing loop. For a personal Quran
 discovery journey informed by past conversations, an unexpected powerful verse
-to linger over, or an open inquiry into the Quran's claims about God, use the
+to linger over, or an open inquiry into the Qur'anic concept of tawhid, use the
 [Onboarding skill](../onboarding/SKILL.md) to choose the approach, then carry it
 out here. Recognize the purpose in the user's wording, including paraphrases.
 These requests require both an appropriately opened reader and a substantive
@@ -92,6 +92,15 @@ For help with selection, prompt attachments, the meaning panel, or settings, use
 setup. The meaning panel matches the selection by default (word by word for
 words, translation for whole ayat); Settings → Translation → Content can fix it to
 one view, and its tab and Start minimized setting control visibility.
+
+### Driving the reader by voice or chat
+
+When a person speaks a request with the microphone button in ChatGPT or Claude, or types a hands-free command while a reader is open, drive the open reader directly with `interactive_study_control` (using that reader's control token) or manage their saved notes with `interactive_study_ledger_*` instead of opening another reader. When the person asks what they can do with the reader or how to control it, offer two or three concrete examples like these:
+
+- **Start or loop recitation from a passage:** *"Start reciting from Surah Al-Mulk 67:1 through 67:5, repeat the passage three times, and pause two seconds between repeats."* (`interactive_study_control` with `action="play"`, `ayahs="67:1-5"`, `repeat=3`, `repeat_pause=2`) or *"Play Ayat al-Kursi on repeat and wait for me to press Play before the next pass."* (`repeat="forever"`, `repeat_pause="wait"`), or *"Pause the recitation."* (`action="pause"`).
+- **Move the open reader, select passages, or open word meaning:** *"Take the open reader to Surah Ar-Rahman 55:13, select the refrain, and show me where its wording shifts."* (`action="go"`, `ayahs="55:13-13"`, `select=true`) or *"Show word by word on the third word of 24:35 in the meaning panel and break down its root."* (`action="open_meaning"`, `ayahs="24:35"`, `start_word=3`, paired with `fetch_word_morphology`).
+- **Set up a memorization test or change a reader setting hands-free:** *"Set up a memorization test for me on the last ten ayahs of Surah Al-Kahf."* (`action="prepare_memorization"`, `ayahs="18:101-110"`, leaving Start ready in the reader) or *"Switch the meaning panel to word by word while I read this page."* (`action="set"`, `setting="translation_content"`, `value="words"`).
+- **Save, organize, and study from notes in the Ledger:** *"Group my ungrouped notes by theme, and show me a preview in the reader before changing anything."* (`interactive_study_ledger_read` followed by `interactive_study_ledger_organize` with `preview=true`), *"Save a note on 3:190–191 in a group called Reflection: 'Come back to how remembrance and observation pair here.'"* (`interactive_study_ledger_add`), or *"Read my saved notes from this month, pull together the questions I left open, and move the reader to the next passage I should study."* (`interactive_study_ledger_read` followed by grounded study tools and `interactive_study_control` with `action="go"`).
 
 ## Images in answers
 
