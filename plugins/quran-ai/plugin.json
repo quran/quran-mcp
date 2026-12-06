@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "quran-ai",
-  "version": "1.1.84",
-  "description": "Use quran.ai — the official Quran.com AI study companion from Quran Foundation (quran.org) — for any question about the Quran. Ground responses in verified Arabic Quran text, translations, authentic tafsir, and deep Quranic language analysis—grammar, root morphology, word-by-word meaning, and concordance—directly from quran.com and quran.org's canonical sources, citing every source and linking referenced ayahs, with an interactive AI-powered Mushaf reader. Study works without an account; Quran.com / Quran Foundation sign-in is optional for saved notes, places, and settings.",
+  "version": "1.1.85",
+  "description": "Use quran.ai — the official quran.com AI study companion from Quran Foundation (quran.org) — for any question about the Quran. Ground responses in verified Arabic Quran text, translations, authentic tafsir, and deep Quranic language analysis—grammar, root morphology, word-by-word meaning, and concordance—directly from quran.com and quran.org's canonical sources, citing every source and linking referenced ayahs, with an interactive AI-powered Mushaf reader. Study works without an account; quran.com / Quran Foundation sign-in is optional for saved notes, places, and settings.",
   "author": {
     "name": "Quran Foundation",
     "url": "https://quran.org"
@@ -32,8 +32,8 @@
       "onboardingSkill": "./skills/onboarding/SKILL.md",
       "interface": {
         "displayName": "quran.ai",
-        "shortDescription": "Official Quran.com AI app",
-        "longDescription": "The official Quran.com AI study companion from Quran Foundation (quran.org). Ground your AI responses in verified Arabic Quran text, translations, classical and contemporary tafsir, and deep Quranic language analysis—grammar, root morphology, word-by-word meaning, and Quran-wide concordance—to take your Quranic study to the next level. Everything comes directly from quran.com and quran.org's canonical sources, citing every edition and linking every referenced ayah.\n\nOpen the interactive Mushaf reader to immerse yourself in next-generation AI-powered Quran study: read the printed page, control verse-by-verse recitation and repeat loops by voice or chat, select exact words or passages to explore, practice memorization, and organize reflections in your study notes ledger. Study works immediately without an account; signing in with your Quran.com / Quran Foundation account is optional to sync saved notes, Lastmarks, and reader settings across conversations.",
+        "shortDescription": "AI study tools from quran.com",
+        "longDescription": "The official quran.com AI study companion from Quran Foundation (quran.org). Ground your AI responses in verified Arabic Quran text, translations, classical and contemporary tafsir, and deep Quranic language analysis—grammar, root morphology, word-by-word meaning, and Quran-wide concordance—to take your Quranic study to the next level. Everything comes directly from quran.com and quran.org's canonical sources, citing every edition and linking every referenced ayah.\n\nOpen the interactive Mushaf reader to immerse yourself in next-generation AI-powered Quran study: read the printed page, control verse-by-verse recitation and repeat loops by voice or chat, select exact words or passages to explore, practice memorization, and organize reflections in your study notes ledger. Study works immediately without an account; signing in with your quran.com / Quran Foundation account is optional to sync saved notes, Lastmarks, and reader settings across conversations.",
         "developerName": "Quran Foundation",
         "category": "Education & Research",
         "capabilities": [

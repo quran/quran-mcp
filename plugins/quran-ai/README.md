@@ -1,6 +1,6 @@
 # quran.ai
 
-The official [Quran.com](https://quran.com) AI study companion for Claude from
+The official [quran.com](https://quran.com) AI study companion for Claude from
 [Quran Foundation](https://quran.org) (`quran.org`). Ground Claude's responses
 in verified Arabic Quran text, translations, classical and contemporary tafsir,
 and deep Quranic language analysis—grammar, root morphology, word-by-word
@@ -15,7 +15,7 @@ next-generation AI-powered Quran study: read the printed page, control
 verse-by-verse recitation and repeat loops by voice or chat, select exact words
 or passages to explore, practice memorization, and organize reflections in your
 study notes ledger. Study works immediately without an account; signing in with
-your Quran.com / Quran Foundation account is optional to sync saved notes, saved
+your quran.com / Quran Foundation account is optional to sync saved notes, saved
 places, and reader settings across conversations.
 
 ## What's included

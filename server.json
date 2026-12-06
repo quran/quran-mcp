@@ -3,7 +3,7 @@
   "name": "ai.quran/mcp",
   "title": "quran.ai",
   "description": "Official MCP server for Quran, translation, tafsir, grammar and interactive AI reader from quran.com",
-  "version": "1.1.84",
+  "version": "1.1.85",
   "websiteUrl": "https://quran.ai",
   "repository": {
     "url": "https://github.com/quran/quran-mcp",
