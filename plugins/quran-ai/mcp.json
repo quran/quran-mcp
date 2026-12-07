@@ -9,8 +9,16 @@
           "auth": {
             "type": "mixed",
             "client": {
-              "mode": "cimd"
-            }
+              "mode": "dcr"
+            },
+            "authorizationUrl": "https://mcp.quran.ai/authorize",
+            "tokenUrl": "https://mcp.quran.ai/token",
+            "registrationUrl": "https://mcp.quran.ai/register",
+            "baseScopes": [
+              "openid",
+              "offline_access",
+              "post"
+            ]
           }
         }
       }
