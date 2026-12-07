@@ -5,8 +5,8 @@ These files are copied byte-for-byte from the canonical brand exports in
 filenames. The portable manifest references `logo-mint-on-navy.svg` (the
 approved 512px mint calligraphy on a navy rhombus) as `logo`, `logoDark`, and
 `composerIcon` inside `extensions.com.openai.interface`. The production package
-builder substitutes the matching 512px `logo-mint-on-navy-512.png` for `logo`
-and `logoDark`. The package builder includes the artwork and verifies every
+builder substitutes the matching 512px `logo-mint-on-navy-512.png` for `logo`,
+`logoDark`, and `composerIcon`. The package builder includes the artwork and verifies every
 referenced path. The server's 20px monochrome sidebar entrypoint marks are
 served directly by the MCP server from `src/quran_mcp/assets/branding/mark-*.svg`
 and are omitted from this folder so every packaged image meets the 48px minimum
