@@ -3,7 +3,7 @@
   "mcpServers": {
     "quran.ai": {
       "type": "streamable-http",
-      "url": "https://mcp.quran.ai",
+      "url": "https://quran.ai/mcp",
       "extensions": {
         "com.openai": {
           "auth": {

@@ -1,17 +1,17 @@
 {
   "name": "quran-ai",
   "displayName": "quran.ai",
-  "version": "1.1.89",
+  "version": "1.1.90",
   "description": "Use quran.ai — the official quran.com AI study companion from Quran Foundation (quran.org) — for any question about the Quran. Ground responses in verified Arabic Quran text, translations, authentic tafsir, and deep Quranic language analysis—grammar, root morphology, word-by-word meaning, and concordance—directly from quran.com and quran.org's canonical sources, citing every source and linking referenced ayahs, with an interactive AI-powered Mushaf reader. Study works without an account; quran.com / Quran Foundation sign-in is optional for saved notes, places, and settings.",
   "author": {
     "name": "Quran Foundation",
     "url": "https://quran.org"
   },
   "homepage": "https://quran.ai",
-  "documentationUrl": "https://mcp.quran.ai/documentation",
-  "supportUrl": "https://mcp.quran.ai/support",
-  "privacyPolicyUrl": "https://mcp.quran.ai/privacy",
-  "termsOfServiceUrl": "https://mcp.quran.ai/terms",
+  "documentationUrl": "https://quran.ai/documentation",
+  "supportUrl": "https://quran.ai/support",
+  "privacyPolicyUrl": "https://quran.ai/privacy",
+  "termsOfServiceUrl": "https://quran.ai/terms",
   "repository": "https://github.com/quran/quran-mcp",
   "license": "LicenseRef-QFGPL-1.0",
   "keywords": [

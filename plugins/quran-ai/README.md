@@ -90,11 +90,11 @@ you, to keep itself running, and to see how much it is used:
 The reader loads Quran page fonts and recitation audio from Quran Foundation's
 servers. The service shows no advertising, builds no profiles of you from your
 content, and doesn't sell personal information. Full details and retention
-periods are in the [privacy policy](https://mcp.quran.ai/privacy), and use of the service is
-governed by the [terms of service](https://mcp.quran.ai/terms). Send privacy
+periods are in the [privacy policy](https://quran.ai/privacy), and use of the service is
+governed by the [terms of service](https://quran.ai/terms). Send privacy
 questions or deletion requests to nour@quran.com. For help, see the
-[documentation](https://mcp.quran.ai/documentation) and
-[support](https://mcp.quran.ai/support).
+[documentation](https://quran.ai/documentation) and
+[support](https://quran.ai/support).
 
 ## Sources and license
 

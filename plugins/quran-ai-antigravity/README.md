@@ -20,7 +20,7 @@ places, and reader settings across conversations.
 
 ## What's included
 
-- **quran.ai connector**: the remote MCP server at `https://mcp.quran.ai`, the
+- **quran.ai connector**: the remote MCP server at `https://quran.ai/mcp`, the
   same server as the quran.ai connector in the Antigravity Marketplace. It provides
   Quran, translation, and tafsir search and retrieval, word morphology and
   concordance, edition listings, and the interactive reader.
@@ -55,7 +55,7 @@ Answers link each cited ayah to quran.com.
 
 The plugin's skills are instructions only. They run no code and send nothing
 on their own. Every request goes through the quran.ai connector to the hosted
-service at `https://mcp.quran.ai`. The service uses what it receives to answer
+service at `https://quran.ai/mcp`. The service uses what it receives to answer
 you, to keep itself running, and to see how much it is used:
 
 - The service receives the tool inputs your AI client sends, such as verse references,
@@ -90,11 +90,11 @@ you, to keep itself running, and to see how much it is used:
 The reader loads Quran page fonts and recitation audio from Quran Foundation's
 servers. The service shows no advertising, builds no profiles of you from your
 content, and doesn't sell personal information. Full details and retention
-periods are in the [privacy policy](https://mcp.quran.ai/privacy), and use of the service is
-governed by the [terms of service](https://mcp.quran.ai/terms). Send privacy
+periods are in the [privacy policy](https://quran.ai/privacy), and use of the service is
+governed by the [terms of service](https://quran.ai/terms). Send privacy
 questions or deletion requests to nour@quran.com. For help, see the
-[documentation](https://mcp.quran.ai/documentation) and
-[support](https://mcp.quran.ai/support).
+[documentation](https://quran.ai/documentation) and
+[support](https://quran.ai/support).
 
 ## Sources and license
 

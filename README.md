@@ -27,7 +27,7 @@ Add to your MCP client configuration:
 {
   "mcpServers": {
     "quran": {
-      "url": "https://mcp.quran.ai",
+      "url": "https://quran.ai/mcp",
       "type": "http"
     }
   }

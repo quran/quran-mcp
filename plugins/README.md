@@ -1,7 +1,8 @@
 # Plugins
 
 quran.ai is available in Claude and ChatGPT. Both connect to the same hosted
-MCP server at `https://mcp.quran.ai` and use the same three skills: grounding
+MCP server at `https://quran.ai/mcp` (with `https://mcp.quran.ai` retained for
+existing connectors) and use the same three skills: grounding
 rules, interactive study, and onboarding.
 
 | Folder | Covers | Purpose |
@@ -15,4 +16,4 @@ rules, interactive study, and onboarding.
   once it is published.
 - **ChatGPT:** add the
   [quran.ai app](https://chatgpt.com/plugins/plugin_asdk_app_69aca72176f4819197186bc55da38fe0).
-- **Any other MCP client:** connect to `https://mcp.quran.ai`.
+- **Any other MCP client:** connect to `https://quran.ai/mcp`.

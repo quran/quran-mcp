@@ -15,7 +15,7 @@ from fastmcp import Context, FastMCP
 from fastmcp.server import create_proxy
 
 mcp = FastMCP("quran-mcp-auth")
-mcp.mount(create_proxy("https://mcp.quran.ai"))
+mcp.mount(create_proxy("https://quran.ai/mcp"))
 
 
 @mcp.tool
@@ -82,7 +82,7 @@ Keep the personal layer explicit. Let the mounted canonical surface stay
 visible, and add your own auth-owned tools around it. Only introduce a
 namespace if you actually need collision isolation.
 
-`quran-mcp` itself is public at `https://mcp.quran.ai`, so you do not need
+`quran-mcp` itself is public at `https://quran.ai/mcp`, so you do not need
 auth or an `/sse` suffix for this upstream.
 
 If you are composing against some *other* upstream that does require auth, use
@@ -119,7 +119,7 @@ GROUNDING_NONCE_RE = re.compile(r"<grounding_nonce>(.*?)</grounding_nonce>")
 
 
 async def fetch_study_context():
-    async with Client("https://mcp.quran.ai") as client:
+    async with Client("https://quran.ai/mcp") as client:
         grounding = await client.call_tool_mcp("fetch_grounding_rules", {})
         text = grounding.content[0].text
         nonce = GROUNDING_NONCE_RE.search(text).group(1)
@@ -171,7 +171,7 @@ docker compose up -d                    # start the stack
 > populated separately.
 >
 > **In the meantime**, if you want to build on top of quran-mcp today, use
-> **Path 1** above — mount the public server at `https://mcp.quran.ai` via
+> **Path 1** above — mount the public server at `https://quran.ai/mcp` via
 > proxy and add your own tools around it. No local data needed.
 
 **Prerequisites:**
