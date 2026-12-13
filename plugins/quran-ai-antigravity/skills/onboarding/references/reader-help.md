@@ -48,8 +48,8 @@ or usage question.
 - **Ask with passages:** **Study tools** starts open in **Quick send**. Type a
   question and send the question with the subject. The subject is the selection
   or, when the reader has no selection, the active ayah. Choose **Ledger** to keep
-  selections with notes (**Add to ledger**). Tick notes and choose **Send to
-  ChatGPT** (or **Send to Claude**) to add them to the prompt box, then write
+  selections with notes (**Add to ledger**). Tick notes and use the Ledger's **Send**
+  button to add them to the prompt box, then write
   and send your question there. The current selection also reaches the AI as
   background context with your next message. Reloading or closing a reader may
   clear notes added to the prompt box but not yet sent, depending on the host.

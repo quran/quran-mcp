@@ -1,6 +1,6 @@
 # quran.ai
 
-The official [quran.com](https://quran.com) AI study companion for Antigravity and Gemini from
+The official [quran.com](https://quran.com) AI study companion for Antigravity from
 [Quran Foundation](https://quran.org) (`quran.org`). Ground Gemini's responses
 in verified Arabic Quran text, translations, classical and contemporary tafsir,
 and deep Quranic language analysis—grammar, root morphology, word-by-word
@@ -20,8 +20,7 @@ places, and reader settings across conversations.
 
 ## What's included
 
-- **quran.ai connector**: the remote MCP server at `https://quran.ai/mcp`, the
-  same server as the quran.ai connector in the Antigravity Marketplace. It provides
+- **quran.ai connector**: the remote MCP server at `https://quran.ai/mcp`, bundled in `mcp_config.json`. It provides
   Quran, translation, and tafsir search and retrieval, word morphology and
   concordance, edition listings, and the interactive reader.
 - **Grounding rules skill**: tells Gemini how to quote, cite, and attribute
@@ -36,8 +35,8 @@ places, and reader settings across conversations.
 
 ## Use it
 
-After adding the plugin, connect the quran.ai connector from the plugin's
-**Connectors** tab. No account is needed to study. Signing in with a Quran
+After installing and enabling the plugin in Antigravity, the bundled `quran-ai`
+MCP server connects automatically. No account is needed to study. Signing in with a Quran
 Foundation account is optional and keeps your notes, saved places, and reader
 settings across conversations. Then ask Gemini things like:
 
@@ -98,7 +97,21 @@ questions or deletion requests to nour@quran.com. For help, see the
 
 ## Sources and license
 
-Quran text, translations, and tafsir come from Quran Foundation projects,
-including quran.com. The plugin doesn't claim ownership of that content.
-The plugin is licensed under the Quran Foundation General Public License
-(QFGPL) 1.0; see [LICENSE.md](LICENSE.md).
+This Antigravity plugin package (`plugins/quran-ai-antigravity`)—its manifest,
+MCP connection config, and Markdown skill instructions—is licensed under the
+Apache License, Version 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+The Apache-2.0 license covers this plugin package only:
+
+- **Quran text, translations, tafsir, morphology, fonts, and recitation audio**
+  come from Quran Foundation projects, including [quran.com](https://quran.com),
+  and remain with their respective authors, translators, and publishers. The
+  text of the Quran is the word of Allah and is not subject to copyright.
+- **The quran.ai MCP server and interactive reader software** remain licensed
+  separately under the Quran Foundation General Public License (QFGPL) 1.0 in
+  the repository root [LICENSE.md](https://github.com/quran/quran-mcp/blob/master/LICENSE.md),
+  and use of the hosted service at `https://quran.ai/mcp` is governed by the
+  [terms of service](https://quran.ai/terms).
+- **Trademarks:** Under Apache-2.0 Section 6, this license does not grant
+  permission to use the `quran.ai`, `quran.com`, or `Quran Foundation` names,
+  trade names, or logos (including `assets/logo-mint-on-navy.svg`).

@@ -1,6 +1,0 @@
-interface:
-  display_name: "quran.ai interactive study"
-  short_description: "AI study tools from quran.com"
-  icon_small: "./assets/icon.svg"
-  icon_large: "./assets/icon.svg"
-  default_prompt: "Open the Quran reader."

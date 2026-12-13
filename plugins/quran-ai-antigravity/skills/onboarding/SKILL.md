@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: Guide a personal Quran discovery journey informed by relevant past conversations, offer an unexpected verse for slow reflection, or explore the Qur'anic concept of tawhid, Islamic monotheism, with open-ended questions. Also use for quran.ai setup and reader-controls help. For a request that only opens the reader, call the reader directly.
+description: Guide a personal Quran discovery journey informed by relevant past conversations, offer an unexpected verse for slow reflection, or explore the Qur'anic concept of tawhid, Islamic monotheism, with open-ended questions. Also use for quran.ai setup and reader-controls help. Don't use for software project onboarding, general IDE or environment setup, unrelated coding tasks, or a request that only opens the reader (call interactive_study directly).
 ---
 
 # Begin studying with quran.ai

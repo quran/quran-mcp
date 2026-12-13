@@ -300,6 +300,6 @@ After reading and applying this skill, pass the following acknowledgment through
 {host-identity}-read-the-grounding-rules-skill-on-{mm-dd-yyyy}
 ```
 
-Use a short lowercase public host name such as `chatgpt`, `codex`, or `claude`; use only ASCII letters, digits, and internal hyphens, start and end with a letter or digit, and keep it to 64 characters. Use the actual calendar date when you read the skill, with a two-digit month, two-digit day, and four-digit year. Reuse the acknowledgment after that date; it does not expire daily. Do not include a user, account, conversation, or device identifier.
+Use a short lowercase public host name such as `chatgpt`, `codex`, `claude`, `antigravity`, or `gemini`; use only ASCII letters, digits, and internal hyphens, start and end with a letter or digit, and keep it to 64 characters. Use the actual calendar date when you read the skill, with a two-digit month, two-digit day, and four-digit year. Reuse the acknowledgment after that date; it does not expire daily. Do not include a user, account, conversation, or device identifier.
 
 This acknowledges the rules and suppresses repeated copies in tool results. It is not authentication, does not grant access, and does not replace any grounding, citation, or attribution requirement. Do not claim this acknowledgment merely because the skill is listed: read its body first. If the packaged skill is unavailable, call `fetch_grounding_rules` and use the server-issued nonce instead.
