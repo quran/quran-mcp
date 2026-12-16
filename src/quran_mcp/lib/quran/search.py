@@ -23,10 +23,7 @@ from quran_mcp.lib.goodmem import GoodMemClient, GoodMemMemory
 from pydantic import BaseModel, ConfigDict, Field
 
 from quran_mcp.lib.config.settings import get_settings
-from quran_mcp.lib.editions.fetcher import EditionFetcherConfig
-from quran_mcp.lib.editions.fetcher.goodmem import fetch_from_goodmem
 from quran_mcp.lib.editions.registry import get_by_edition_id
-from quran_mcp.lib.quran.fetch import QuranEntry
 from quran_mcp.lib.search.common import (
     AyahMemoryRecord,
     SearchBackendError,
@@ -292,45 +289,32 @@ async def _enrich_arabic_text(
     missing_ayahs = set(ayahs_needing_arabic)
 
     try:
-        # Build filter for ar-uthmani edition and specific ayahs
-        ayah_filter = build_ayah_key_filter(ayahs_needing_arabic)
-        edition_filter = build_edition_filter(["ar-uthmani"])
-        combined_filter = combine_filters(edition_filter, ayah_filter)
+        # At most one recovery pass, using the same filters and response parser.
+        for attempt in range(2):
+            ayah_keys = [ak for ak in ayahs_needing_arabic if ak in missing_ayahs]
+            ayah_filter = build_ayah_key_filter(ayah_keys)
+            edition_filter = build_edition_filter(["ar-uthmani"])
+            combined_filter = combine_filters(edition_filter, ayah_filter)
 
-        arabic_memories = await goodmem_client.search_memories(
-            query=" ".join(ayahs_needing_arabic),  # Use ayah keys as query (filter does the real work)
-            space_names=[quran_space],
-            limit=len(ayahs_needing_arabic),
-            filter_expr=combined_filter,
-        )
-
-        # Update deduped_ayat with Arabic text
-        for memory in arabic_memories:
-            data = memory_to_ayah_record(memory)
-            ak = data.ayah_key
-            if ak in missing_ayahs and data.edition_id == "ar-uthmani" and data.text.strip():
-                deduped_ayat[ak].text = data.text
-                missing_ayahs.discard(ak)
-                if not deduped_ayat[ak].url:
-                    deduped_ayat[ak].url = data.url
-
-        if missing_ayahs:
-            # Preserve the existing lookup's filters; reuse bounded fetch headroom
-            # only for gaps. The fetch helper requires richer corpus metadata.
-            config = EditionFetcherConfig(
-                edition_type="quran",
-                goodmem_space=quran_space,
-                entry_factory=lambda key, text, meta: QuranEntry(ayah_key=key, text=text),
+            arabic_memories = await goodmem_client.search_memories(
+                query=" ".join(ayah_keys),
+                space_names=[quran_space],
+                limit=len(ayah_keys) * 2 + 10 if attempt else len(ayah_keys),
+                filter_expr=combined_filter,
             )
-            found, _gap = await fetch_from_goodmem(
-                goodmem_client, config, sorted(missing_ayahs), "ar-uthmani"
-            )
-            for ak, (text, metadata) in found.items():
-                if ak in missing_ayahs and metadata.get("edition_id") == "ar-uthmani" and text.strip():
-                    deduped_ayat[ak].text = text
+
+            # Inspect every record: an invalid duplicate must not hide a valid one.
+            for memory in arabic_memories:
+                data = memory_to_ayah_record(memory)
+                ak = data.ayah_key
+                if ak in missing_ayahs and data.edition_id == "ar-uthmani" and data.text.strip():
+                    deduped_ayat[ak].text = data.text
                     missing_ayahs.discard(ak)
                     if not deduped_ayat[ak].url:
-                        deduped_ayat[ak].url = metadata.get("url", "")
+                        deduped_ayat[ak].url = data.url
+
+            if not missing_ayahs:
+                break
 
     except Exception as e:
         raise SearchEnrichmentError("quran_arabic_text", str(e)) from e

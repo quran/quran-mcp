@@ -186,21 +186,26 @@ async def test_invalid_canonical_rows_cannot_satisfy_coverage(backend, cached, i
 
 
 @pytest.mark.asyncio
-async def test_existing_fetch_helper_recovers_only_missing_key(backend):
+async def test_bounded_lookup_recovers_only_missing_key(backend):
     # Distinct duplicate records fill the initial two-row budget; B is available.
     client = backend([KEYS[0], KEYS[0]])
     retrieve = client.search_memories.side_effect
+    lookups = 0
 
     async def with_recovery(**kwargs):
+        nonlocal lookups
         expression = kwargs.get("filter_expr") or ""
-        if kwargs["space_names"] == ["quran"] and "edition_type" in expression:
-            assert "quran" in expression and "ar-uthmani" in expression
-            assert "155" in expression and "153" not in expression
-            assert kwargs["limit"] == 12
-            assert kwargs["query"] == "content"
-            row = memory(KEYS[1], arabic=True)
-            row.metadata["edition_type"] = "quran"
-            return [row]
+        if kwargs["space_names"] == ["quran"] and expression:
+            lookups += 1
+            if lookups == 2:
+                assert "ar-uthmani" in expression and "ayah_key" in expression
+                assert "edition_type" not in expression
+                assert "2:155" in expression and "2:153" not in expression
+                assert kwargs["limit"] == 12
+                assert kwargs["query"] == KEYS[1]
+                covered = memory(KEYS[0], arabic=True)
+                covered.content = "SYNTHETIC_UNEXPECTED_COVERED_REPLACEMENT"
+                return [covered, memory(KEYS[1], arabic=True)]
         return await retrieve(**kwargs)
 
     client.search_memories.side_effect = with_recovery
@@ -212,6 +217,59 @@ async def test_existing_fetch_helper_recovers_only_missing_key(backend):
     assert (
         client.search_memories.await_count == 5
     )  # wide x2, initial, recovery, translation
+
+
+@pytest.mark.parametrize("invalid", ["blank", "wrong-edition"])
+@pytest.mark.asyncio
+async def test_recovery_scans_past_invalid_duplicate_records(backend, invalid):
+    client = backend([KEYS[0]])
+    retrieve = client.search_memories.side_effect
+    lookups = 0
+
+    async def duplicate_response(**kwargs):
+        nonlocal lookups
+        if kwargs["space_names"] == ["quran"] and kwargs.get("filter_expr"):
+            lookups += 1
+            if lookups == 2:
+                bad = memory(KEYS[1], arabic=True)
+                if invalid == "blank":
+                    bad.content = " \t\n"
+                else:
+                    bad.metadata["edition_id"] = "ar-simple"
+                return [bad, memory(KEYS[1], arabic=True)]
+        return await retrieve(**kwargs)
+
+    client.search_memories.side_effect = duplicate_response
+    result = await search_quran(client, "SYNTHETIC QUERY")
+    assert [row.ayah_key for row in result.results] == list(KEYS)
+    assert [row.text for row in result.results] == [
+        f"ARABIC_FIXTURE_{key}" for key in KEYS
+    ]
+    assert client.search_memories.await_count == 4
+
+
+@pytest.mark.asyncio
+async def test_recovery_uses_same_response_key_normalization(backend):
+    client = backend([KEYS[0]])
+    retrieve = client.search_memories.side_effect
+    lookups = 0
+
+    async def numeric_response(**kwargs):
+        nonlocal lookups
+        if kwargs["space_names"] == ["quran"] and kwargs.get("filter_expr"):
+            lookups += 1
+            if lookups == 2:
+                row = memory(KEYS[1], arabic=True)
+                del row.metadata["ayah_key"]
+                # Parser compatibility only: no claim that such metadata matches
+                # the ayah-key filter in a real GoodMem deployment.
+                return [row]
+        return await retrieve(**kwargs)
+
+    client.search_memories.side_effect = numeric_response
+    result = await search_quran(client, "SYNTHETIC QUERY")
+    assert result.results[1].ayah_key == KEYS[1]
+    assert result.results[1].text == f"ARABIC_FIXTURE_{KEYS[1]}"
 
 
 @pytest.mark.asyncio
@@ -239,10 +297,14 @@ async def test_blank_cached_arabic_can_be_recovered(backend):
 async def test_recovery_backend_error_uses_enrichment_contract(backend, failure):
     client = backend([])
     retrieve = client.search_memories.side_effect
+    lookups = 0
 
     async def failing_recovery(**kwargs):
-        if "edition_type" in (kwargs.get("filter_expr") or ""):
-            raise failure
+        nonlocal lookups
+        if kwargs["space_names"] == ["quran"] and kwargs.get("filter_expr"):
+            lookups += 1
+            if lookups == 2:
+                raise failure
         return await retrieve(**kwargs)
 
     client.search_memories.side_effect = failing_recovery
