@@ -5,13 +5,14 @@ guidance below. Do not restart onboarding or reopen the reader for a settings
 or usage question.
 
 - **Settings:** prefer **Reader settings** on quran.ai's native **Manage** page
-  when available. It mirrors the reader’s **Reader**, **Translation**, and **More**
-  tabs as closely as the host form allows. Reader contains Theme, Text size,
-  and Navigation. Translation contains Content (Auto: match context, the
-  default; Whole ayah; or Word by word) with its Translator, then Panel position
-  and Start minimized. More contains Copy text. Navigation's Button placement shows where Prev
+  when available. It mirrors the reader’s **Display**, **Reading**, and **More**
+  tabs as closely as the host form allows. Display contains Theme, Tajweed colors,
+  Text size, and Navigation buttons. Reading contains Reading mode (Auto: match context, the
+  default; Whole ayah; Word by word; Large words; Subtitles; or Hidden) with its
+  Translator, then Placement (Panel position and Active ayah).
+  More contains Copy text, Study tools, Audio, and Sync & devices. Navigation buttons show where Prev
   and Next sit; drag either button to a reader edge or the footer. Buttons on
-  the same side move by ayah; buttons on opposite sides move by screen. Ayah
+  the same side move by ayah; buttons on opposite sides move by screen. Active ayah
   placement offers Keep in view (the default) or Beside translation / Beside
   word meanings. Keep in view moves an ayah only when needed to make it visible.
   The other option aligns it beside the translation or word meanings when an
@@ -58,16 +59,18 @@ or usage question.
   saved selection.
 - **Navigation:** tap the surah name or page number to change location.
   The upper and lower corner controls move backward and forward; hold to
-  keep moving. Reader → Navigation → Button placement shows whether they move
+  keep moving. Display → Navigation buttons shows whether they move
   by ayah or by screen.
 - **Contextual meaning:** in Auto, a selection of whole ayahs shows
   translations and any selection that cuts through an ayah shows word meanings.
   Without a selection, focusing a word shows word meanings and tapping the
   focused word shows the whole-ayah translation again. Moving to another ayah,
   by Prev, Next or the arrow keys, keeps whichever of the two was showing.
-  These actions do not change the saved Content preference. Settings → Translation → Content can keep
-  it on Whole ayah or Word by word instead, and also provides Translator, Panel
-  position (Top or Bottom), and Start minimized. Word by word, the left arrow
+  These actions do not change the saved Reading mode preference. The top-bar
+  Reading menu and Settings → Reading → Reading mode can switch directly among
+  Auto, Whole ayah, Word by word, Large words, Subtitles, and Hidden, and
+  Settings → Reading also provides Translator and Placement (Panel Top or Bottom,
+  and Active ayah). Word by word, the left arrow
   moves to the previous word and the right arrow to the next; hold to keep
   moving. Arrows do not create a selection; a selected word moves with the
   arrow, so the selection becomes the one word the cursor lands on. Tap a word

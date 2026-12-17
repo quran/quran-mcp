@@ -90,8 +90,9 @@ When you discuss particular words or ayahs in the open reader, select them with 
 For help with selection, prompt attachments, the meaning panel, or settings, use the
 [Onboarding skill](../onboarding/SKILL.md)'s relevant guidance without restarting
 setup. The meaning panel matches the selection by default (word by word for
-words, translation for whole ayat); Settings → Translation → Content can fix it to
-one view, and its tab and Start minimized setting control visibility.
+words, translation for whole ayat); the top-bar Reading menu and Settings → Reading →
+Reading mode can switch among Auto, Whole ayah, Word by word, Large words, Subtitles,
+and Hidden, and choosing Hidden or tapping the meaning panel pull handle controls visibility.
 
 ### Driving the reader by voice or chat
 
