@@ -125,14 +125,26 @@ class GroundingGatekeeperMiddleware(Middleware):
 
     @staticmethod
     def _sanitize_nonce(raw: str) -> str:
-        """Strip XML wrapper and whitespace from a nonce value.
+        """Strip XML wrapper, key-value prefixes, markdown backticks, and whitespace.
 
-        AIs may copy the XML tag verbatim as the parameter value, e.g.
-        ``<grounding_nonce>gnd-abc123</grounding_nonce>``.
+        AIs may copy the XML tag, markdown backticks, or key-value format verbatim
+        as the parameter value, e.g. ``<grounding_nonce>gnd-abc123</grounding_nonce>``,
+        ``GROUNDING_NONCE: gnd-abc123``, ```gnd-abc123```, or nested combinations
+        such as ``GROUNDING_NONCE: `gnd-abc123` `` or
+        ``<grounding_nonce>`gnd-abc123`</grounding_nonce>``.
         """
         raw = raw.strip()
-        if raw.startswith("<grounding_nonce>") and raw.endswith("</grounding_nonce>"):
-            raw = raw[17:-18].strip()
+        while True:
+            prev = raw
+            if raw.startswith("`") and raw.endswith("`") and len(raw) >= 2:
+                raw = raw.strip("`").strip()
+            if raw.upper().startswith("GROUNDING_NONCE:"):
+                raw = raw[16:].strip()
+            lower = raw.lower()
+            if lower.startswith("<grounding_nonce>") and lower.endswith("</grounding_nonce>"):
+                raw = raw[17:-18].strip()
+            if raw == prev:
+                break
         return raw
 
     def _validate_nonce(self, nonce: object) -> bool:
@@ -202,9 +214,9 @@ class GroundingGatekeeperMiddleware(Middleware):
         # Authority B: nonce-based
         if not suppressed:
             args = getattr(context.message, "arguments", None) or {}
-            nonce = args.get("grounding_nonce")
-            if isinstance(nonce, str) and nonce:
-                nonce = self._sanitize_nonce(nonce)
+            raw_nonce = args.get("grounding_nonce")
+            nonce = self._sanitize_nonce(raw_nonce) if isinstance(raw_nonce, str) else ""
+            if nonce:
                 async with self._lock:
                     nonce_valid = self._validate_nonce(nonce)
                 if nonce_valid:
