@@ -89,7 +89,7 @@ For help with selection, prompt attachments, the meaning panel, or settings, use
 setup. The meaning panel matches the selection by default (word by word for
 words, translation for whole ayat); the top-bar Reading menu and Settings → Reading →
 Reading mode can switch among Auto, Whole ayah, Word by word, Large words, Subtitles,
-and Hidden, and choosing Hidden or tapping the meaning panel pull handle controls visibility.
+Large words + subtitles, and Hidden, and choosing Hidden or tapping the meaning panel pull handle controls visibility.
 
 ### Driving the reader by voice or chat
 

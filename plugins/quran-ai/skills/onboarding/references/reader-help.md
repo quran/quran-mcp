@@ -8,7 +8,7 @@ or usage question.
   when available. It mirrors the reader’s **Display**, **Reading**, and **More**
   tabs as closely as the host form allows. Display contains Theme, Tajweed colors,
   Text size, and Navigation buttons. Reading contains Reading mode (Auto: match context, the
-  default; Whole ayah; Word by word; Large words; Subtitles; or Hidden) with its
+  default; Whole ayah; Word by word; Large words; Subtitles; Large words + subtitles; or Hidden) with its
   Translator, then Placement (Panel position and Active ayah).
   More contains Copy text, Study tools, Audio, and Sync & devices. Navigation buttons show where Prev
   and Next sit; drag either button to a reader edge or the footer. Buttons on
@@ -68,7 +68,7 @@ or usage question.
   by Prev, Next or the arrow keys, keeps whichever of the two was showing.
   These actions do not change the saved Reading mode preference. The top-bar
   Reading menu and Settings → Reading → Reading mode can switch directly among
-  Auto, Whole ayah, Word by word, Large words, Subtitles, and Hidden, and
+  Auto, Whole ayah, Word by word, Large words, Subtitles, Large words + subtitles, and Hidden, and
   Settings → Reading also provides Translator and Placement (Panel Top or Bottom,
   and Active ayah). Word by word, the left arrow
   moves to the previous word and the right arrow to the next; hold to keep
