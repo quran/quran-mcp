@@ -121,3 +121,7 @@ class TestFormatAyahRange:
     def test_invalid_key_skipped(self):
         result = format_ayah_range(["2:255", "invalid", "2:256"])
         assert result == "2:255-256"
+
+    def test_duplicate_keys_deduplicated(self):
+        assert format_ayah_range(["2:255", "2:255"]) == "2:255"
+        assert format_ayah_range(["2:1", "2:1", "2:2", "2:2", "2:3"]) == "2:1-3"

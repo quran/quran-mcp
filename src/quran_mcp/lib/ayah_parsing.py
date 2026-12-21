@@ -67,7 +67,7 @@ def format_ayah_range(ayah_keys: list[str]) -> str:
     if not parsed:
         return ayah_keys[0]
 
-    parsed.sort()
+    parsed = sorted(set(parsed))
 
     ranges: list[str] = []
     run_start = parsed[0]
