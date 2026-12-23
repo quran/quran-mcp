@@ -115,6 +115,10 @@ You see notes in three ways only: the user sends them; a notice (a `Ledger notic
 
 Read and follow [The notes ledger reference](references/notes-ledger.md) verbatim whenever checking, bringing in, reading, organizing, changing, or handling notices for the user's notes.
 
+## The thought graph
+
+Read and follow [The thought graph](references/thought-graph.md) verbatim whenever you first check the user's notes in a conversation, and whenever reading, keeping or reorganizing the user's thought graph.
+
 ## Reader links in answers
 
 Make the first useful occurrence of a discussed Quran reference a concise Markdown link **within the explanatory prose**, including related ayahs in other surahs. Use labels such as `Al-Imran 3:38` or `Maryam 19:3–11`. Link a surah introduction to its first ayah or the particular opening passage being discussed. Use separate links for different surahs; verified disjoint pieces within one surah may share a passage link. Avoid linking every repetition or the grounding footer.
