@@ -1,7 +1,7 @@
 {
   "name": "quran-ai",
   "displayName": "quran.ai",
-  "version": "1.1.97",
+  "version": "1.2.22",
   "description": "Official quran.com AI study companion from Quran Foundation (quran.org). Ground answers in verified Arabic Quran text, translations, tafsir, root morphology, and concordance with citations, ayah links, and an interactive Mushaf reader. Works without an account; optional quran.com sync.",
   "logo": "assets/logo-mint-on-navy.svg",
   "suggestedPrompts": [
