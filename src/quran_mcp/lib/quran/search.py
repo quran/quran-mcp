@@ -272,12 +272,12 @@ async def _enrich_arabic_text(
     for ayah_key, data in deduped_ayat.items():
         # Check if we already have ar-uthmani from _all_editions
         ar_uthmani = next(
-            (e for e in data.all_editions if e.edition_id == "ar-uthmani"),
+            (e for e in data.all_editions if e.edition_id == "ar-uthmani" and e.text.strip()),
             None
         )
         if ar_uthmani:
-            # Already have it, just update the text field
-            if data.lang != "ar" or data.edition_id != "ar-uthmani":
+            # Preserve valid primary Arabic; use the cache for other editions or blanks.
+            if data.lang != "ar" or data.edition_id != "ar-uthmani" or not data.text.strip():
                 data.text = ar_uthmani.text
         else:
             ayahs_needing_arabic.append(ayah_key)
@@ -286,31 +286,44 @@ async def _enrich_arabic_text(
         return
 
     logger.debug(f"Fetching ar-uthmani text for {len(ayahs_needing_arabic)} ayahs")
+    missing_ayahs = set(ayahs_needing_arabic)
 
     try:
-        # Build filter for ar-uthmani edition and specific ayahs
-        ayah_filter = build_ayah_key_filter(ayahs_needing_arabic)
-        edition_filter = build_edition_filter(["ar-uthmani"])
-        combined_filter = combine_filters(edition_filter, ayah_filter)
+        # At most one recovery pass, using the same filters and response parser.
+        for attempt in range(2):
+            ayah_keys = [ak for ak in ayahs_needing_arabic if ak in missing_ayahs]
+            ayah_filter = build_ayah_key_filter(ayah_keys)
+            edition_filter = build_edition_filter(["ar-uthmani"])
+            combined_filter = combine_filters(edition_filter, ayah_filter)
 
-        arabic_memories = await goodmem_client.search_memories(
-            query=" ".join(ayahs_needing_arabic),  # Use ayah keys as query (filter does the real work)
-            space_names=[quran_space],
-            limit=len(ayahs_needing_arabic),
-            filter_expr=combined_filter,
-        )
+            arabic_memories = await goodmem_client.search_memories(
+                query=" ".join(ayah_keys),
+                space_names=[quran_space],
+                limit=len(ayah_keys) * 2 + 10 if attempt else len(ayah_keys),
+                filter_expr=combined_filter,
+            )
 
-        # Update deduped_ayat with Arabic text
-        for memory in arabic_memories:
-            data = memory_to_ayah_record(memory)
-            ak = data.ayah_key
-            if ak in deduped_ayat:
-                deduped_ayat[ak].text = data.text
-                if not deduped_ayat[ak].url:
-                    deduped_ayat[ak].url = data.url
+            # Inspect every record: an invalid duplicate must not hide a valid one.
+            for memory in arabic_memories:
+                data = memory_to_ayah_record(memory)
+                ak = data.ayah_key
+                if ak in missing_ayahs and data.edition_id == "ar-uthmani" and data.text.strip():
+                    deduped_ayat[ak].text = data.text
+                    missing_ayahs.discard(ak)
+                    if not deduped_ayat[ak].url:
+                        deduped_ayat[ak].url = data.url
+
+            if not missing_ayahs:
+                break
 
     except Exception as e:
         raise SearchEnrichmentError("quran_arabic_text", str(e)) from e
+
+    if missing_ayahs:
+        raise SearchEnrichmentError(
+            "quran_arabic_text",
+            f"Missing ar-uthmani text for ayahs: {', '.join(sorted(missing_ayahs))}",
+        )
 
 
 def _build_translation_edition_metadata(resolved_ids: list[str]) -> dict[str, EditionInfo]:
