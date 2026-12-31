@@ -1,1 +1,1 @@
-ui://page_v1.html
+ui://page_v2.html
